@@ -26,7 +26,8 @@ export const PagesIcon = (p: IconProps) => <Svg {...p}><path d="M7 3.5h7l4 4V20.
 export const ReviewsIcon = (p: IconProps) => <Svg {...p}><path d="m12 4 2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1.1-5.5L4 9.7 9.6 9Z" /></Svg>;
 export const InquiriesIcon = (p: IconProps) => <Svg {...p}><path d="M4 5.5h16v11H9.5L5.5 20v-3.5H4Z" /></Svg>;
 export const CheckoutsIcon = (p: IconProps) => <Svg {...p}><path d="M5 8h14l1 12H4L5 8Z" /><path d="M9 9V6a3 3 0 0 1 6 0v3" /><path d="m9.5 14 2 2 3.500-3.500" /></Svg>;
-export const sectionIcons = { Overview: HomeIcon, Orders: OrdersIcon, Checkouts: CheckoutsIcon, Products: ProductIcon, Customers: CustomersIcon, Coupons: CouponIcon, Pages: PagesIcon, Reviews: ReviewsIcon, Inquiries: InquiriesIcon, Settings: SettingsIcon } as const;
+export const SheetIcon = (p: IconProps) => <Svg {...p}><path d="M4 5h16v14H4z M4 10h16M4 15h16M10 5v14" /></Svg>;
+export const sectionIcons = { Overview: HomeIcon, Orders: OrdersIcon, "Order sheet": SheetIcon, Checkouts: CheckoutsIcon, Products: ProductIcon, Customers: CustomersIcon, Coupons: CouponIcon, Pages: PagesIcon, Reviews: ReviewsIcon, Inquiries: InquiriesIcon, Settings: SettingsIcon } as const;
 export const SmsIcon = (p: IconProps) => <Svg {...p}><path d="M4 5.5h16v11H9.5L5.5 20v-3.5H4Z" /><path d="M8 9.5h8M8 12.5h5" /></Svg>;
 export const MailIcon = (p: IconProps) => <Svg {...p}><rect x="3.5" y="5.5" width="17" height="13" rx="1.5" /><path d="m4 7 8 6 8-6" /></Svg>;
 export const PhoneIcon = (p: IconProps) => <Svg {...p}><path d="M6.5 4h3l1.5 4-2 1.3a10 10 0 0 0 5.2 5.2L15.5 12l4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A14.5 14.5 0 0 1 5 5.6 1.5 1.5 0 0 1 6.5 4Z" /></Svg>;

@@ -26,11 +26,12 @@ export const HOME = { hero: { show: true, autoplay: true, interval: 5, slides: [
 const PRODUCT_PAGE = { offer: { show: false, title: "Offer", text: "" }, howMade: { show: false, title: "How it's made", message: "", showImage: true, image: "", founder: "" }, faqs: { show: false, title: "FAQs", items: [] }, viewers: { show: false, minimum: 2 }, recentSales: { show: false, showFirstName: false }, soldThisWeek: { show: false, minimum: 3 }, lowStock: { threshold: 3, text: "Only {count} left." }, stickyBar: { show: true }, endLink: { show: true, label: "Explore", link: "/#catalogue" }, whatsappHelp: { show: true, label: "Chat" } };
 const PAGES = [{ slug: "about", title: "About Kalacar", intro: "Intro", content: '<h2>Story</h2><p><mark class="policy-confirm">To confirm: story</mark></p>', seoTitle: "", seoDescription: "About", published: true, inFooter: true, hasForm: false, draft: true }, { slug: "contact", title: "Contact us", intro: "", content: "<p>Reach us</p>", seoTitle: "", seoDescription: "Contact", published: true, inFooter: true, hasForm: true, draft: false }];
 
-export type ApiState = { home: object; instagram: { show: boolean; username: string };  saved: object[]; reviews: object[]; inquiries: object[];  orders: ReturnType<typeof order>[]; stamp: string; realtime: { key: string | null; cluster: string | null }; calls: Record<string, number>; shopLink: string; failing: Set<string>; payment: object };
+export const sheetRow = (id: string, customer: string, over: object = {}) => ({ id, date: "2026-12-01T06:00:00.000Z", customer, phone: "9876543210", address: "12 MG Road, Pune", pincode: "411001", items: [{ name: "Test Krushna", variant: "Gold", quantity: 1, price: 999, cost: 400 }], sellingPrice: 999, refund: 0, status: "paid", fulfillmentStatus: "unfulfilled", trackingCourier: "", trackingId: "", source: "website", paymentMethod: "upi", pickupDate: "", deliveryCost: null, makingCost: null, notes: "", ...over });
+export type ApiState = { sheet: { rows: object[]; settings: { costs: Record<string, number>; defaultDeliveryCost: number } }; home: object; instagram: { show: boolean; username: string };  saved: object[]; reviews: object[]; inquiries: object[];  orders: ReturnType<typeof order>[]; stamp: string; realtime: { key: string | null; cluster: string | null }; calls: Record<string, number>; shopLink: string; failing: Set<string>; payment: object };
 
 export async function mockApi(page: Page, over: Partial<ApiState> = {}) {
   const state: ApiState = {
-    home: HOME, saved: [], reviews: [], inquiries: [],
+    home: HOME, saved: [], reviews: [], inquiries: [], sheet: { rows: [], settings: { costs: {}, defaultDeliveryCost: 80 } },
     orders: [order("aaaaaaaa-1", "Paid Buyer", "Paid"), order("bbbbbbbb-2", "No Phone", "Paid", { phone: "", fulfillmentStatus: "processing" }), order("cccccccc-3", "Waiting Buyer", "Awaiting payment")],
     stamp: "1", realtime: { key: null, cluster: null }, calls: {}, shopLink: "http://localhost:3000/", instagram: { show: false, username: "" }, failing: new Set(),
     payment: { mode: "test", secretSet: true, checkoutOpen: true, webhookSet: false }, ...over,
@@ -45,6 +46,12 @@ export async function mockApi(page: Page, over: Partial<ApiState> = {}) {
     if (path === "/api/auth/session") return json(route, { user: { name: "Test Owner", email: "owner@example.test" }, isOwner: true });
     if (path === "/api/realtime/config") return json(route, state.realtime);
     if (path === "/api/admin/orders/changes") return json(route, { stamp: state.stamp });
+    if (path === "/api/admin/order-sheet" && request.method() === "PUT") { const body = request.postDataJSON() as ApiState["sheet"]["settings"]; state.saved.push({ sheetSettings: body }); state.sheet.settings = body; return json(route, { settings: body }); }
+    if (path === "/api/admin/order-sheet") return json(route, state.sheet);
+    if (path.startsWith("/api/admin/order-sheet/")) { state.saved.push({ sheet: path.split("/").pop(), ...(request.postDataJSON() as object) }); return json(route, { success: true }); }
+    if (path === "/api/admin/orders" && request.method() === "POST") { state.saved.push({ newOrder: request.postDataJSON() }); return json(route, { id: "dddddddd-4" }, 201); }
+    if (path === "/api/admin/orders/delete") { const { ids } = request.postDataJSON() as { ids: string[] }; state.saved.push({ deleted: ids }); state.orders = state.orders.filter(o => !ids.includes(o.id)); return json(route, { deleted: ids.length }); }
+    if (/^\/api\/admin\/orders\/[^/]+$/.test(path) && request.method() === "PATCH") { state.saved.push({ order: path.split("/").pop(), ...(request.postDataJSON() as object) }); return json(route, { success: true }); }
     if (path === "/api/admin/orders") return json(route, { orders: state.orders, statusCounts: { all: state.orders.length, pending_payment: 1, processing: 2, on_hold: 0, dispatched: 0, completed: 0, cancelled: 0, refunded: 0 }, total: state.orders.length, listLimit: 100 });
     if (path === "/api/admin/products") return json(route, { products });
     if (path === "/api/admin/metrics") return json(route, { todayRevenue: 999, monthRevenue: 1998, totalOrders: 3, paidOrders: 2, averageOrderValue: 999, lowStockProducts: 1, outOfStockProducts: 1, lowStockThreshold: 3, fulfillmentNeeded: 1, paymentRecovery: 1, paymentMode: "test" });
