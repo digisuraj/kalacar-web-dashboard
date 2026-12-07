@@ -16,7 +16,7 @@ type Period = "month" | "last_month" | "three_months" | "year" | "all";
 export const MANUAL_METHODS = [["upi", "UPI"], ["cash", "Cash"], ["bank", "Bank transfer"], ["cod", "Cash on delivery"], ["card", "Card"], ["other", "Other"]] as const;
 const METHOD_LABELS: Record<string, string> = { ...Object.fromEntries(MANUAL_METHODS), netbanking: "Net banking", wallet: "Wallet", emi: "EMI", paylater: "Pay later" };
 const STATUSES = [["unfulfilled", "Not started"], ["processing", "Preparing"], ["dispatched", "Dispatched"], ["completed", "Delivered"]] as const;
-const COURIERS = [["", "—"], ["trackon", "Trackon"], ["india_post", "India Post"]] as const;
+const COURIERS = [["", "—"], ["trackon", "Trackon"], ["india_post", "India Post"], ["delhivery", "Delhivery"]] as const;
 const PERIODS: { key: Period; label: string }[] = [{ key: "month", label: "This month" }, { key: "last_month", label: "Last month" }, { key: "three_months", label: "Last 3 months" }, { key: "year", label: "This year" }, { key: "all", label: "All time" }];
 
 /** India date of an order, YYYY-MM-DD. */

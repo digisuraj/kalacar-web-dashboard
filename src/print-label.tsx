@@ -7,7 +7,7 @@ type Variable = { key: string; label: string };
 export type LabelConfig = { template: LabelTemplate; defaults: LabelTemplate; variables: Variable[] };
 export type LabelOrder = { id: string; date?: string; customer: string; phone?: string; address?: string; pincode?: string; item?: string; giftWrap?: boolean; trackingCourier?: string; trackingId?: string; items?: { name: string; variant?: string; quantity: number }[] };
 
-export const COURIER_LABELS: Record<string, string> = { trackon: "Trackon", india_post: "India Post" };
+export const COURIER_LABELS: Record<string, string> = { trackon: "Trackon", india_post: "India Post", delhivery: "Delhivery" };
 
 async function loadConfig(): Promise<LabelConfig> {
   const response = await fetch("/api/admin/print-label", { cache: "no-store" });

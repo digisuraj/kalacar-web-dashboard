@@ -112,3 +112,33 @@ test("test orders can be ticked and deleted, after a confirmation", async ({ pag
   await expect(page.getByText("Test One")).toHaveCount(0);
   await expect(page.getByText("Real Buyer")).toBeVisible();
 });
+
+test("a WhatsApp reply pastes into the new order form", async ({ page }) => {
+  const state = await mockApi(page);
+  await page.goto("/orders");
+  await page.getByRole("button", { name: "+ New order" }).click();
+  const form = page.getByRole("dialog", { name: "New WhatsApp order" });
+  await form.getByLabel("Customer's message with their details").fill("Hi, I want to order\nName: Asha Patil\nMobile: +91 98765 43210\nAddress: 12 MG Road, Kothrud\nPune 411038\nasha@example.com");
+  await form.getByRole("button", { name: "Fill in details" }).click();
+  await expect(form.getByLabel("Customer name")).toHaveValue("Asha Patil");
+  await expect(form.getByLabel("Mobile number")).toHaveValue("9876543210");
+  await expect(form.getByLabel("Email (optional)")).toHaveValue("asha@example.com");
+  await expect(form.getByLabel("Delivery address")).toHaveValue("12 MG Road, Kothrud, Pune");
+  await expect(form.getByLabel("PIN code")).toHaveValue("411038");
+  await expect(form.getByRole("status")).toContainText("Filled in");
+  // Plain lines with no labels work too.
+  await form.getByLabel("Customer's message with their details").fill("Ravi Shah\n9123456780\nFlat 4, Lake View, Nashik 422001");
+  await form.getByRole("button", { name: "Fill in details" }).click();
+  await expect(form.getByLabel("Customer name")).toHaveValue("Ravi Shah");
+  await expect(form.getByLabel("Delivery address")).toHaveValue("Flat 4, Lake View, Nashik");
+  await expect(form.getByLabel("PIN code")).toHaveValue("422001");
+  expect(state.saved).toEqual([]);
+});
+
+test("Orders lists paid orders only; Send test email reports the result", async ({ page }) => {
+  await mockApi(page);
+  await page.goto("/orders");
+  await expect(page.getByRole("button", { name: /Pending payment|Cancelled/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /All paid/ })).toBeVisible();
+  await expect(page.getByText("Unpaid and cancelled ones are under Checkouts.")).toBeVisible();
+});

@@ -406,3 +406,4 @@ footer{margin-top:8px;font-size:12px;color:var(--muted)}
 .new-order .toggle-row { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-size: 13px; }
 .new-order-actions { display: flex; justify-content: flex-end; gap: 10px; }
 @media (max-width: 680px) { .new-order-line { grid-template-columns: 1fr 1fr; } .new-order-line .editor-field:first-child { grid-column: 1 / -1; } }
+.new-order-paste-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }

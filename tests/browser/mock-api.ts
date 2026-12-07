@@ -46,6 +46,7 @@ export async function mockApi(page: Page, over: Partial<ApiState> = {}) {
     if (path === "/api/auth/session") return json(route, { user: { name: "Test Owner", email: "owner@example.test" }, isOwner: true });
     if (path === "/api/realtime/config") return json(route, state.realtime);
     if (path === "/api/admin/orders/changes") return json(route, { stamp: state.stamp });
+    if (path === "/api/admin/owner-emails/test") return json(route, { sentTo: ["owner@example.test", "partner@example.test"] });
     if (path === "/api/admin/order-sheet" && request.method() === "PUT") { const body = request.postDataJSON() as ApiState["sheet"]["settings"]; state.saved.push({ sheetSettings: body }); state.sheet.settings = body; return json(route, { settings: body }); }
     if (path === "/api/admin/order-sheet") return json(route, state.sheet);
     if (path.startsWith("/api/admin/order-sheet/")) { state.saved.push({ sheet: path.split("/").pop(), ...(request.postDataJSON() as object) }); return json(route, { success: true }); }
