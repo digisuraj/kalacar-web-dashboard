@@ -11,7 +11,7 @@ export type MessageOrder = { id: string; customer: string; email?: string; phone
 const STATUSES = [["unfulfilled", "Not started"], ["processing", "Preparing"], ["dispatched", "Dispatched"], ["completed", "Completed"], ["unpaid", "Not paid"], ["abandoned", "Left checkout"]] as const;
 const statusLabel = (status: string) => STATUSES.find(item => item[0] === status)?.[1] ?? status;
 const MAX_EMAIL_LINK = 2000;
-const COURIERS: Record<string, { label: string; url: string }> = { trackon: { label: "Trackon", url: "https://www.trackon.in/courier-tracking" }, india_post: { label: "India Post", url: "https://www.indiapost.gov.in/" } };
+const COURIERS: Record<string, { label: string; url: string }> = { trackon: { label: "Trackon", url: "https://www.trackon.in/courier-tracking" }, india_post: { label: "India Post", url: "https://www.indiapost.gov.in/" }, delhivery: { label: "Delhivery", url: "https://www.delhivery.com/" } };
 
 async function loadConfig(): Promise<MessageConfig> {
   const response = await fetch("/api/admin/order-messages", { cache: "no-store" });

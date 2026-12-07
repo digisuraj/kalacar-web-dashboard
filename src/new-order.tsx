@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { errorText, sendJson } from "./admin-api";
 import { ModalDrawer } from "./dashboard-ui";
 import { MANUAL_METHODS, type SheetProduct } from "./order-sheet";
@@ -7,13 +7,68 @@ type Line = { key: string; variantId: string; quantity: string; price: string };
 const today = () => new Date(Date.now() + 5.5 * 3600_000).toISOString().slice(0, 10);
 const newLine = (): Line => ({ key: crypto.randomUUID(), variantId: "", quantity: "1", price: "" });
 
+/** The message to send a WhatsApp customer, so their reply pastes straight into this form. */
+export const DETAILS_REQUEST = "To place your order, please send:\nName:\nMobile:\nAddress:\nPIN code:";
+type Customer = { name: string; phone: string; email: string; address: string; pincode: string };
+const LABEL = /^\s*(name|naam|mobile|mob|phone|ph|contact|number|no|email|e-mail|mail|address|addr|pata|pin|pin ?code|pincode)\s*[:\-–]\s*/i;
+
+/** Reads a customer's WhatsApp message ("Name: …", "Mobile: …" or just lines) into the form's fields. */
+export function readCustomer(text: string): Partial<Customer> {
+  const found: Partial<Customer> = {};
+  const email = text.match(/[^\s@,;:]+@[^\s@,;:]+\.[a-z]{2,}/i)?.[0];
+  if (email) found.email = email.toLowerCase();
+  const phoneText = text.replace(email ?? "", "").match(/(?:\+?91[\s-]*|0)?[6-9]\d{4}[\s-]?\d{5}/)?.[0];
+  if (phoneText) found.phone = phoneText.replace(/\D/g, "").slice(-10);
+  const pin = text.replace(phoneText ?? "", "").match(/\b[1-9]\d{2}\s?\d{3}\b/)?.[0];
+  if (pin) found.pincode = pin.replace(/\s/g, "");
+  const address: string[] = [];
+  let inAddress = false;
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    const label = line.match(LABEL)?.[1].toLowerCase() ?? "";
+    const value = line.replace(LABEL, "").trim();
+    if (/^(name|naam)$/.test(label)) { found.name = value; inAddress = false; continue; }
+    if (/^(address|addr|pata)$/.test(label)) { if (value) address.push(value); inAddress = true; continue; }
+    if (label) { inAddress = false; continue; }
+    const onlyDetails = line.replace(email ?? "\u0000", "").replace(phoneText ?? "\u0000", "").replace(pin ?? "\u0000", "").replace(/[\s,.-]/g, "");
+    if (!onlyDetails) continue;
+    if (/^(hi|hello|hey|namaste|namaskar|jai shri krishna|thanks|thank you)\b/i.test(line) && !inAddress) continue;
+    if (!found.name && !inAddress && !/\d/.test(line) && line.length <= 40 && !address.length) { found.name = line; continue; }
+    address.push(line.replace(pin ?? "\u0000", "").replace(/[\s,-]+$/, ""));
+  }
+  const joined = address.filter(Boolean).join(", ").replace(/,\s*,/g, ",").trim();
+  if (joined) found.address = joined;
+  return found;
+}
+
 /** An order taken on WhatsApp or the phone. It's saved as paid, with the owner's own prices. */
 export function NewOrder({ open, products, onClose, onCreated }: { open: boolean; products: SheetProduct[]; onClose: () => void; onCreated: () => void }) {
   const [form, setForm] = useState({ name: "", phone: "", email: "", address: "", pincode: "", date: today(), paymentMethod: "upi", deliveryCost: "", notes: "", takeFromStock: true });
   const [lines, setLines] = useState<Line[]>([newLine()]);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [pasted, setPasted] = useState("");
+  const [pasteNote, setPasteNote] = useState("");
   const variants = products.flatMap(product => product.variants.filter(variant => variant.active).map(variant => ({ ...variant, label: `${product.name}${variant.name !== "Standard" ? ` · ${variant.name}` : ""}` })));
+  // With one murti in the shop, it's chosen and priced already.
+  const only = variants.length === 1 ? variants[0] : null;
+  useEffect(() => {
+    if (open && only) setLines(current => current.length === 1 && !current[0].variantId ? [{ ...current[0], variantId: only.id, price: String(only.price) }] : current);
+  }, [open, only]);
+  function fillFromPaste() {
+    const found = readCustomer(pasted);
+    const names: Record<keyof Customer, string> = { name: "name", phone: "mobile", email: "email", address: "address", pincode: "PIN code" };
+    const keys = (Object.keys(found) as (keyof Customer)[]).filter(key => found[key]);
+    if (!keys.length) { setPasteNote("Couldn't find a name, mobile or address in that text. Type them below."); return; }
+    setForm(current => ({ ...current, ...found }));
+    const missing = (["name", "phone", "address", "pincode"] as const).filter(key => !found[key]);
+    setPasteNote(`Filled in ${keys.map(key => names[key]).join(", ")}.${missing.length ? ` Check or add the ${missing.map(key => names[key]).join(", ")}.` : " Check them before saving."}`);
+  }
+  async function copyRequest() {
+    try { await navigator.clipboard.writeText(DETAILS_REQUEST); setPasteNote("Copied. Send it to the customer on WhatsApp, then paste their reply here."); }
+    catch { setPasteNote("Couldn't copy. Type: Name, Mobile, Address, PIN code."); }
+  }
   const set = (change: Partial<typeof form>) => setForm(current => ({ ...current, ...change }));
   const setLine = (key: string, change: Partial<Line>) => setLines(current => current.map(line => line.key === key ? { ...line, ...change } : line));
   const total = lines.reduce((sum, line) => sum + (Number(line.price) || 0) * (Number(line.quantity) || 0), 0);
@@ -25,7 +80,7 @@ export function NewOrder({ open, products, onClose, onCreated }: { open: boolean
     try {
       await sendJson("/api/admin/orders", "POST", { ...form, deliveryCost: form.deliveryCost === "" ? null : Number(form.deliveryCost), items: lines.map(line => ({ variantId: line.variantId, quantity: Number(line.quantity), price: Number(line.price) })) });
       setForm({ name: "", phone: "", email: "", address: "", pincode: "", date: today(), paymentMethod: "upi", deliveryCost: "", notes: "", takeFromStock: true });
-      setLines([newLine()]);
+      setLines([newLine()]); setPasted(""); setPasteNote("");
       onCreated();
     } catch (cause) { setError(errorText(cause, "The order wasn't saved.")); }
     finally { setSaving(false); }
@@ -33,6 +88,11 @@ export function NewOrder({ open, products, onClose, onCreated }: { open: boolean
   return <ModalDrawer open={open} title="New WhatsApp order" onClose={close} wide>
     <form className="new-order" onSubmit={event => { event.preventDefault(); void submit(); }}>
       <p className="muted">For orders taken on WhatsApp or the phone. It's saved as paid and shows in Orders and the Order sheet. The customer gets no email.</p>
+      <fieldset className="editor-group"><legend>Paste from WhatsApp</legend>
+        <label className="editor-field new-order-wide">Customer's message with their details<textarea rows={4} value={pasted} placeholder={"Asha Patil\n9876543210\n12 MG Road, Kothrud, Pune\n411038"} onChange={event => { setPasted(event.target.value); setPasteNote(""); }} /></label>
+        <div className="new-order-paste-actions new-order-wide"><button className="primary" type="button" disabled={!pasted.trim()} onClick={fillFromPaste}>Fill in details</button><button className="text-button" type="button" onClick={() => void copyRequest()}>Copy the message that asks for details</button></div>
+        {pasteNote && <p className="muted new-order-wide" role="status">{pasteNote}</p>}
+      </fieldset>
       <fieldset className="editor-group"><legend>Customer</legend>
         <label className="editor-field">Customer name<input required value={form.name} maxLength={160} onChange={event => set({ name: event.target.value })} /></label>
         <label className="editor-field">Mobile number<input required inputMode="tel" value={form.phone} maxLength={16} onChange={event => set({ phone: event.target.value })} /></label>
