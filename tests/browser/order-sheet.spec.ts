@@ -5,13 +5,13 @@ import { expectFits, mockApi, order, sheetRow } from "./mock-api";
 test.beforeEach(async ({ page }) => { await page.clock.setFixedTime(new Date("2026-12-15T06:00:00Z")); });
 
 test("the sheet shows paid orders like a spreadsheet, with profit worked out", async ({ page }) => {
-  const state = await mockApi(page, { sheet: { settings: { costs: {}, defaultDeliveryCost: 80 }, rows: [
+  const state = await mockApi(page, { sheet: { settings: { costs: {}, defaultDeliveryCost: 80, adSpend: { "2026-10": 300, "2026-12": 1000 } }, rows: [
     sheetRow("aaaaaaaa-1111-4111-8111-111111111111", "Asha Patil"),
     sheetRow("bbbbbbbb-2222-4222-8222-222222222222", "Ravi Shah", { source: "manual", paymentMethod: "cash", sellingPrice: 1200, deliveryCost: 100, items: [{ name: "Test Ganesh", variant: "", quantity: 2, price: 600, cost: null }] }),
     sheetRow("cccccccc-3333-4333-8333-333333333333", "Old Buyer", { date: "2026-10-01T06:00:00.000Z" }),
   ] } });
   await page.goto("/order-sheet");
-  await expect(page.getByRole("heading", { name: "Order sheet" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Order reports" })).toBeVisible();
   const sheet = page.locator(".order-sheet");
   // This month only: the October order is left out.
   await expect(sheet.locator("tbody tr")).toHaveCount(2);
@@ -27,7 +27,13 @@ test("the sheet shows paid orders like a spreadsheet, with profit worked out", a
   await ravi.getByRole("spinbutton", { name: /Mfg cost/ }).fill("500");
   await ravi.getByRole("spinbutton", { name: /Mfg cost/ }).press("Enter");
   await expect(ravi.locator("td").nth(15)).toHaveText("600");
-  await expect(page.locator(".sheet-totals .sheet-profit")).toContainText("₹1,119");
+  await expect(page.locator(".sheet-totals .sheet-profit")).toContainText("₹119");
+  await expect(page.locator(".sheet-totals .sheet-profit")).toContainText("₹1,119 before ads");
+  const card = (name: string) => page.locator(".sheet-totals > div", { has: page.getByText(name, { exact: true }) });
+  await expect(card("Pieces sold")).toContainText("3");
+  await expect(card("Pieces sold")).toContainText("2 different murtis");
+  await expect(card("Ad cost")).toContainText("₹1,000");
+  await expect(card("Ad cost")).toContainText("₹500 per order");
   await ravi.getByRole("spinbutton", { name: /Selling price/ }).fill("1300");
   await ravi.getByRole("spinbutton", { name: /Selling price/ }).blur();
   await expect.poll(() => state.saved).toContainEqual({ sheet: "bbbbbbbb-2222-4222-8222-222222222222", makingCost: 500 });
@@ -36,7 +42,11 @@ test("the sheet shows paid orders like a spreadsheet, with profit worked out", a
   await expect(asha.getByRole("spinbutton", { name: /Selling price/ })).toHaveCount(0);
   await page.getByRole("combobox", { name: "Period", exact: true }).selectOption("all");
   await expect(sheet.locator("tbody tr")).toHaveCount(3);
+  await expect(card("Ad cost")).toContainText("₹1,300");
   await page.getByRole("searchbox", { name: "Search" }).fill("old");
+  // Ad cost covers the whole period, not one searched order.
+  await expect(card("Ad cost")).toContainText("—");
+  await expect(card("Profit before ads")).toContainText("₹519");
   await expect(sheet.locator("tbody tr")).toHaveCount(1);
   await expectFits(page);
 });
@@ -61,12 +71,15 @@ test("tracking code, courier and pickup date mark the order Dispatched", async (
 test("making costs are saved per colour, and the sheet downloads for Excel", async ({ page }) => {
   const state = await mockApi(page, { sheet: { settings: { costs: {}, defaultDeliveryCost: 80 }, rows: [sheetRow("aaaaaaaa-1111-4111-8111-111111111111", "Asha, Patil", { notes: 'Said "urgent"' })] } });
   await page.goto("/order-sheet");
-  await page.getByRole("button", { name: "Making costs" }).click();
-  const panel = page.getByRole("region", { name: "Making costs" });
+  await page.getByRole("button", { name: "Making and ad costs" }).click();
+  const panel = page.getByRole("region", { name: "Making and ad costs" });
   await panel.getByLabel("Test Krushna · Gold").fill("350");
   await panel.getByLabel(/Usual delivery cost/).fill("90");
+  await panel.getByLabel("December 2026").fill("6000");
+  await expect(panel.getByLabel("November 2026")).toBeVisible();
   await panel.getByRole("button", { name: "Save costs" }).click();
-  await expect.poll(() => state.saved).toContainEqual({ sheetSettings: { defaultDeliveryCost: 90, costs: { gold: 350 } } });
+  await expect.poll(() => state.saved).toContainEqual({ sheetSettings: { defaultDeliveryCost: 90, costs: { gold: 350 }, adSpend: { "2026-12": 6000 } } });
+  await expect(page.locator(".sheet-totals .sheet-profit-loss")).toContainText("−₹5,491");
   await expect(page.locator(".sheet-status")).toHaveText("Costs saved");
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: /Download for Excel/ }).click();

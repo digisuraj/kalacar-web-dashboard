@@ -87,7 +87,7 @@ export function NewOrder({ open, products, onClose, onCreated }: { open: boolean
   }
   return <ModalDrawer open={open} title="New WhatsApp order" onClose={close} wide>
     <form className="new-order" onSubmit={event => { event.preventDefault(); void submit(); }}>
-      <p className="muted">For orders taken on WhatsApp or the phone. It's saved as paid and shows in Orders and the Order sheet. The customer gets no email.</p>
+      <p className="muted">For orders taken on WhatsApp or the phone. It's saved as paid and shows in Orders and Order reports. The customer gets no email.</p>
       <fieldset className="editor-group"><legend>Paste from WhatsApp</legend>
         <label className="editor-field new-order-wide">Customer's message with their details<textarea rows={4} value={pasted} placeholder={"Asha Patil\n9876543210\n12 MG Road, Kothrud, Pune\n411038"} onChange={event => { setPasted(event.target.value); setPasteNote(""); }} /></label>
         <div className="new-order-paste-actions new-order-wide"><button className="primary" type="button" disabled={!pasted.trim()} onClick={fillFromPaste}>Fill in details</button><button className="text-button" type="button" onClick={() => void copyRequest()}>Copy the message that asks for details</button></div>
