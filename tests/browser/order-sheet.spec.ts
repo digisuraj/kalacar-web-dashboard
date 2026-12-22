@@ -31,7 +31,7 @@ test("the sheet shows paid orders like a spreadsheet, with profit worked out", a
   await expect(page.locator(".sheet-totals .sheet-profit")).toContainText("₹1,119 before ads");
   const card = (name: string) => page.locator(".sheet-totals > div", { has: page.getByText(name, { exact: true }) });
   await expect(card("Pieces sold")).toContainText("3");
-  await expect(card("Pieces sold")).toContainText("2 different murtis");
+  await expect(card("Pieces sold")).toContainText("2 murti designs");
   await expect(card("Ad cost")).toContainText("₹1,000");
   await expect(card("Ad cost")).toContainText("₹500 per order");
   await ravi.getByRole("spinbutton", { name: /Selling price/ }).fill("1300");
