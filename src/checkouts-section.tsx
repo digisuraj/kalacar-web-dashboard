@@ -49,7 +49,7 @@ export function CheckoutsSection({ onOpenOrder }: { onOpenOrder: (id: string) =>
     {error && <p className="order-detail-error" role="alert">{error}</p>}
     <section className="panel settings-card" aria-labelledby="leave-reasons-title">
       <div className="panel-head"><div><p className="overline">LEAVING SURVEY</p><h2 id="leave-reasons-title">Why people left checkout</h2></div><StatusChip tone="neutral">{answers} answer{answers === 1 ? "" : "s"}</StatusChip></div>
-      {!data ? !error && <p className="muted">Loading…</p> : !answers ? <p className="muted">No answers yet. The question appears once per visit when someone closes the payment window or leaves checkout.</p> : <>
+      {!data ? !error && <p className="muted">Loading…</p> : !answers ? <p className="muted">No answers yet. The question appears when someone presses Back at checkout, at most once in 24 hours.</p> : <>
         <ul className="reason-bars">{data.reasons.map(reason => { const count = counts.get(reason.key) ?? 0; return <li key={reason.key}><span>{reason.label}</span><span className="reason-bar" aria-hidden="true"><i style={{ width: `${(count / most) * 100}%` }} /></span><b>{count}</b></li>; })}</ul>
         {data.feedback.some(answer => answer.other) && <><h3 className="reason-notes-title">In their words</h3><ul className="reason-notes">{data.feedback.filter(answer => answer.other).slice(0, 20).map(answer => <li key={answer.id}>“{answer.other}”<small>{when(answer.createdAt)}{SOURCE[answer.source] ? ` · ${SOURCE[answer.source]}` : ""}</small></li>)}</ul></>}
       </>}

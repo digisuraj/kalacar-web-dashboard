@@ -136,7 +136,7 @@ export function TrustSettingsPanel() {
     </fieldset>
 
     <fieldset className="editor-group"><legend>“Before you go” panel</legend>
-      <Check label="At checkout: when someone presses Back or closes the payment window" checked={leaveSurvey.show} onChange={show => set("leaveSurvey", { show })} hint="On computers also when the pointer leaves the page. Once per visit." />
+      <Check label="At checkout: when someone presses Back" checked={leaveSurvey.show} onChange={show => set("leaveSurvey", { show })} hint="Only on Back, at most once in 24 hours per person." />
       <Check label="When someone presses Back to leave the shop" checked={leaveSurvey.siteShow} onChange={siteShow => set("leaveSurvey", { siteShow })} hint="Only on the page they arrived on (from an ad, Google or WhatsApp). Moving around the shop is never stopped." />
       <TextField label="Heading" value={leaveSurvey.title} max={80} onChange={title => set("leaveSurvey", { title })} />
       <TextField label="Line under it, at checkout" value={leaveSurvey.intro} max={200} onChange={intro => set("leaveSurvey", { intro })} hint="Leave empty to hide it." />
