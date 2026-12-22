@@ -53,17 +53,27 @@ function Label({ template, order }: { template: LabelTemplate; order: LabelOrder
   </article>;
 }
 
+/** What "Save as PDF" suggests as the file name: "Asha Patil - Order ab12cd34". Leaves out characters Windows doesn't allow in file names. */
+export function labelFileName(order: Pick<LabelOrder, "id" | "customer">) {
+  const name = order.customer.replace(/[\\/:*?"<>|.\p{Cc}]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 60).trim();
+  return `${name ? `${name} - ` : ""}Order ${order.id.slice(0, 8)}`;
+}
+
 /** Opens the browser's print window with only this order's label on the page. */
 export function PrintLabelButton({ order, config, configError }: { order: LabelOrder; config: LabelConfig | null; configError: string }) {
   const [printing, setPrinting] = useState(false);
   const [notice, setNotice] = useState("");
+  const fileName = labelFileName(order);
   useEffect(() => {
     if (!printing) return;
     const finish = () => setPrinting(false);
+    // The browser names the saved PDF after the page title, so it's the customer's name only while printing.
+    const pageTitle = document.title;
+    document.title = fileName;
     window.addEventListener("afterprint", finish);
     const timer = window.setTimeout(() => window.print(), 50);
-    return () => { window.clearTimeout(timer); window.removeEventListener("afterprint", finish); };
-  }, [printing]);
+    return () => { window.clearTimeout(timer); window.removeEventListener("afterprint", finish); if (document.title === fileName) document.title = pageTitle; };
+  }, [printing, fileName]);
   function start() {
     if (!config) { setNotice(configError || "The print label template is still loading."); return; }
     setNotice(""); setPrinting(true);
