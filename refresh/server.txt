@@ -1,0 +1,206 @@
+
+> kalacar-dashboard@0.1.0 dev
+> vite --host localhost
+
+
+  [32m[1mVITE[22m v8.4.5[39m  [2mready in [0m[1m203[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+[2m6:11:18 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:11:21 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:11:21 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:11:23 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:11:24 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:11:26 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:11:27 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:11:31 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:11:32 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:11:33 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:11:34 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:11:36 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:11:37 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:11:37 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /uploads/site-test-1.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:11:38 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /uploads/old.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:11:39 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /uploads/old.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:11:40 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:11:40 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /uploads/site-test-1.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:11:41 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:11:44 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:11:45 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:11:46 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:11:48 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:12:03 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:12:06 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:12:07 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:13:15 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:13:16 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:13:19 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:13:20 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:13:21 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:13:22 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:13:23 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:13:24 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:13:24 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:13:25 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:13:38 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:13:40 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:13:42 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:13:43 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:13:46 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:13:47 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:13:48 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:13:50 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:13:52 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:13:54 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:13:54 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /uploads/site-test-1.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:13:56 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /uploads/old.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:13:57 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /uploads/old.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:13:59 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:13:59 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /uploads/site-test-1.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:14:00 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:14:00 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:14:02 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:14:03 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:14:05 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:14:06 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:14:07 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:14:08 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:14:09 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:14:10 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:14:10 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:14:12 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:14:12 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:14:13 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[2m6:14:14 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /images/kalakar-logo.png[39m
+Error: connect ECONNREFUSED 127.0.0.1:3000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
