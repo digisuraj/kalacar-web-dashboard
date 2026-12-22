@@ -18,7 +18,7 @@ screen here.
 | `src/site-content-types.ts` | Copy of the shop's editable-settings types (`src/data/site-content.ts` in the shop). Keep both in step |
 | `src/settings-tabs.tsx` | Settings page tabs; each tab is its own file: `trust-settings.tsx`, `footer-settings.tsx`, `seo-settings.tsx`, `tracking-settings.tsx`, `instagram-settings.tsx`, `logo-settings.tsx`, `festive-settings.tsx`, `product-page-settings.tsx`, `home-editor.tsx`, `owner-emails.tsx`, `payment-status.tsx`, `push-alerts.tsx`, `store-visibility.tsx` |
 | `src/setting-switch.tsx`, `src/editor-fields.tsx`, `src/dashboard-ui.tsx` | Shared switches, text/icon fields and UI pieces. Reuse them so everything looks the same |
-| `src/order-sheet.tsx`, `src/new-order.tsx`, `src/checkouts-section.tsx`, `src/print-label.tsx` | Order sheet, WhatsApp orders, left checkouts, labels |
+| `src/order-sheet.tsx`, `src/new-order.tsx`, `src/checkouts-section.tsx`, `src/print-label.tsx` | Order reports (the order sheet, pieces sold, ad cost per month, net profit), WhatsApp orders, left checkouts, labels |
 | `src/ad-results.tsx` | Ad results at `/campaigns` (visitors, add to bag, orders per ad, cost per order, link maker) |
 | `src/icons.tsx`, `src/style.css` | Icons and all styles |
 | `server.cjs` | Production server: serves `dist/` and forwards `/api`, `/images`, `/uploads` to the shop (`KALACAR_SHOP_URL`) |
