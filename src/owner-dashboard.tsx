@@ -956,7 +956,7 @@ function StoreSettings({ onStoreSaved, onShopLinkSaved }: { onStoreSaved: (store
         <CategoriesPanel />
         <ProductPageSettingsPanel part="page" />
       </> },
-      { key: "trust", label: "Trust and checkout", contains: "Trust strip, Buy now and Pay buttons, delivery dates, bag totals, secure checkout, payment box, WhatsApp button, Before you go panel, photo before dispatch", content: <TrustSettingsPanel /> },
+      { key: "trust", label: "Trust and checkout", contains: "Trust strip, Buy now and Pay buttons, delivery dates, bag totals, secure checkout, WhatsApp button, Before you go panel, photo before dispatch", content: <TrustSettingsPanel /> },
       { key: "footer", label: "Footer and menus", contains: "Footer text, WhatsApp number, footer and menu links", content: <>
         <FooterPanel />
       </> },

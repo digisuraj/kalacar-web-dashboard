@@ -15,7 +15,6 @@ function withDefaults(page: Partial<ProductPageContent>): Trust {
     buyNow: { ...d.buyNow, ...page.buyNow },
     bagTrust: { ...d.bagTrust, ...page.bagTrust, delivery: { ...d.bagTrust.delivery, ...page.bagTrust?.delivery }, taxNote: { ...d.bagTrust.taxNote, ...page.bagTrust?.taxNote }, youSave: { ...d.bagTrust.youSave, ...page.bagTrust?.youSave } },
     secureCheckout: { ...d.secureCheckout, ...page.secureCheckout },
-    paymentBox: { ...d.paymentBox, ...page.paymentBox },
     securedBy: { ...d.securedBy, ...page.securedBy },
     payButton: { ...d.payButton, ...page.payButton },
     whatsappFloat: { ...d.whatsappFloat, ...page.whatsappFloat },
@@ -30,7 +29,7 @@ function IconPick({ label = "Icon", value, onChange }: { label?: string; value: 
 
 /**
  * Settings → Trust and checkout: the trust strip, delivery dates, Buy now and Pay buttons, bag totals,
- * secure checkout, payment box, WhatsApp button, the "Before you go" panel and the photo promise.
+ * secure checkout, WhatsApp button, the "Before you go" panel and the photo promise.
  * Every line has its words, an icon where it shows one, and a switch to hide it. Saves only these settings.
  */
 export function TrustSettingsPanel() {
@@ -48,7 +47,7 @@ export function TrustSettingsPanel() {
   const shell = (children: React.ReactNode) => <section className={`panel settings-card${dirty ? " dirty" : ""}`} aria-labelledby="trust-settings-title"><div className="panel-head"><div><p className="overline">PRODUCT PAGE, BAG AND CHECKOUT</p><h2 id="trust-settings-title">Trust and checkout</h2></div></div>{children}</section>;
   if (!draft || !saved) return shell(error ? <p className="order-detail-error" role="alert">{error}</p> : <p className="muted">Loading settings…</p>);
   const set = <K extends keyof Trust>(key: K, change: Partial<Trust[K]>) => { setDraft(current => current && { ...current, [key]: { ...current[key], ...change } }); setMessage(""); };
-  const { trustStrip, deliveryDates, buyNow, bagTrust, secureCheckout, paymentBox, securedBy, payButton, whatsappFloat, leaveSurvey, preDispatch } = draft;
+  const { trustStrip, deliveryDates, buyNow, bagTrust, secureCheckout, securedBy, payButton, whatsappFloat, leaveSurvey, preDispatch } = draft;
   const moveItem = (index: number, step: number) => {
     const items = [...trustStrip.items];
     [items[index], items[index + step]] = [items[index + step], items[index]];
@@ -95,7 +94,7 @@ export function TrustSettingsPanel() {
 
     <fieldset className="editor-group"><legend>“Secured by” line</legend>
       <Check label="Show under the Buy buttons on product pages" checked={securedBy.showOnProduct} onChange={showOnProduct => set("securedBy", { showOnProduct })} />
-      <Check label="Show above Pay at checkout" checked={securedBy.showOnCheckout} onChange={showOnCheckout => set("securedBy", { showOnCheckout })} />
+      <Check label="Show under the Pay button at checkout" checked={securedBy.showOnCheckout} onChange={showOnCheckout => set("securedBy", { showOnCheckout })} />
       <div className="editor-row"><IconPick value={securedBy.icon} onChange={icon => set("securedBy", { icon })} /><TextField label="Text" value={securedBy.text} max={60} onChange={text => set("securedBy", { text })} hint="If your picture already has the Razorpay logo, write just “Secured by”." /></div>
       <ImageField label="Logos picture (e.g. Razorpay, GPay, PhonePe)" value={securedBy.image} onChange={image => set("securedBy", { image })} />
       <TextField label="What the picture shows" value={securedBy.imageAlt} max={120} onChange={imageAlt => set("securedBy", { imageAlt })} hint="Read out by screen readers and shown if the picture can't load." />
@@ -121,10 +120,6 @@ export function TrustSettingsPanel() {
     <fieldset className="editor-group"><legend>Checkout</legend>
       <Check label="Large green page title with an icon" checked={secureCheckout.show} onChange={show => set("secureCheckout", { show })} hint="Replaces “SECURE CHECKOUT / Checkout” at the top of the checkout page. Off: the plain “Checkout” title." />
       <div className="editor-row"><IconPick value={secureCheckout.icon} onChange={icon => set("secureCheckout", { icon })} /><TextField label="Page title" value={secureCheckout.label} max={40} onChange={label => set("secureCheckout", { label })} /></div>
-      <Check label="Show the payment box above Pay" checked={paymentBox.show} onChange={show => set("paymentBox", { show })} />
-      <div className="editor-row"><IconPick value={paymentBox.icon} onChange={icon => set("paymentBox", { icon })} /><TextField label="Title" value={paymentBox.title} max={60} onChange={title => set("paymentBox", { title })} /></div>
-      <TextField label="Payment names" value={paymentBox.marks} max={150} onChange={marks => set("paymentBox", { marks })} hint="Separate with commas. Leave empty to hide them." />
-      <TextField label="Note" value={paymentBox.note} max={300} rows={2} onChange={note => set("paymentBox", { note })} hint="Leave empty to hide it." />
       <div className="editor-row"><IconPick label="Pay button icon" value={payButton.icon} onChange={icon => set("payButton", { icon })} /><TextField label="Pay button text" value={payButton.label} max={40} onChange={label => set("payButton", { label })} hint="{total} becomes the amount." /></div>
     </fieldset>
 
