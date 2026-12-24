@@ -22,7 +22,7 @@ test("Trust and checkout: every line's words, icons and switches save together, 
   await buy.getByRole("checkbox", { name: /Show payment names/ }).uncheck();
   await card.getByLabel(/Orders after this time count from the next day/).selectOption("16");
   const secured = card.locator("fieldset", { has: page.getByText("“Secured by” line", { exact: true }) });
-  await secured.getByRole("checkbox", { name: "Show above Pay at checkout" }).uncheck();
+  await secured.getByRole("checkbox", { name: "Show under the Pay button at checkout" }).uncheck();
   await secured.getByRole("textbox", { name: /^Text/ }).fill("Secured by");
   await card.getByRole("textbox", { name: /^Pay button text/ }).fill("Pay {total} now");
   await card.getByRole("checkbox", { name: /Show the tax note/ }).uncheck();

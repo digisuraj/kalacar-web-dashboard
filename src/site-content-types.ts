@@ -42,7 +42,6 @@ export type ProductPageContent = {
   buyNow: { label: string; icon: IconName; showMarks: boolean; marks: string };
   bagTrust: { showLine: boolean; delivery: { show: boolean; label: string; value: string }; taxNote: { show: boolean; text: string }; youSave: { show: boolean; text: string } };
   secureCheckout: { show: boolean; icon: IconName; label: string };
-  paymentBox: { show: boolean; icon: IconName; title: string; marks: string; note: string };
   securedBy: { showOnProduct: boolean; showOnCheckout: boolean; icon: IconName; text: string; image: string; imageAlt: string };
   payButton: { label: string; icon: IconName };
   whatsappFloat: { show: boolean; label: string; message: string; productMessage: string };
@@ -61,9 +60,9 @@ export type LeaveSurvey = {
   showQuestions: boolean; reasons: LeaveReason[]; continueLabel: string; siteContinueLabel: string; exitLabel: string;
 };
 /** The settings that belong to Settings → Trust and checkout. */
-export const TRUST_KEYS: string[] = ["trustStrip", "deliveryDates", "buyNow", "bagTrust", "secureCheckout", "paymentBox", "securedBy", "payButton", "whatsappFloat", "leaveSurvey", "preDispatch"];
+export const TRUST_KEYS: string[] = ["trustStrip", "deliveryDates", "buyNow", "bagTrust", "secureCheckout", "securedBy", "payButton", "whatsappFloat", "leaveSurvey", "preDispatch"];
 /** Same as the shop's defaults for the trust and checkout settings. */
-export const DEFAULT_TRUST: Pick<ProductPageContent, "trustStrip" | "deliveryDates" | "buyNow" | "bagTrust" | "secureCheckout" | "paymentBox" | "securedBy" | "payButton" | "whatsappFloat" | "leaveSurvey" | "preDispatch"> = {
+export const DEFAULT_TRUST: Pick<ProductPageContent, "trustStrip" | "deliveryDates" | "buyNow" | "bagTrust" | "secureCheckout" | "securedBy" | "payButton" | "whatsappFloat" | "leaveSurvey" | "preDispatch"> = {
   trustStrip: { show: true, items: [
     { icon: "photo", title: "Photo & video", text: "Of your actual murti before dispatch, on WhatsApp" },
     { icon: "breakage", title: "Breakage covered", text: "Free replacement" },
@@ -74,7 +73,6 @@ export const DEFAULT_TRUST: Pick<ProductPageContent, "trustStrip" | "deliveryDat
   buyNow: { label: "Buy now", icon: "secure", showMarks: true, marks: "UPI, GPay, PhonePe, Paytm" },
   bagTrust: { showLine: true, delivery: { show: true, label: "Delivery", value: "FREE" }, taxNote: { show: true, text: "Inclusive of all taxes" }, youSave: { show: true, text: "You save {amount} on this order" } },
   secureCheckout: { show: true, icon: "secure", label: "Secure checkout" },
-  paymentBox: { show: true, icon: "secure", title: "Pay securely with Razorpay", marks: "UPI, GPay, PhonePe, Paytm, Visa, Mastercard, RuPay", note: "You choose UPI, card or net banking in the next step. All payments are encrypted, and we never see or store your card or UPI details." },
   securedBy: { showOnProduct: true, showOnCheckout: true, icon: "secure", text: "Secured by Razorpay", image: "", imageAlt: "UPI, GPay, PhonePe and cards" },
   payButton: { label: "Pay {total} securely", icon: "secure" },
   whatsappFloat: { show: true, label: "Questions? Chat with us", message: "Hi Kalacar, I have a question.", productMessage: "Hi Kalacar, I have a question about {product}." },
