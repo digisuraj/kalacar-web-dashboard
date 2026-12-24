@@ -426,3 +426,28 @@ footer{margin-top:8px;font-size:12px;color:var(--muted)}
 .promo-copy code { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 13px; }
 .promo-copy .secondary { flex: none; }
 @media (max-width: 680px) { .promo-form { grid-template-columns: 1fr; } .promo-form .primary { min-height: 44px; } .promo-copy { flex-direction: column; align-items: stretch; } }
+
+/* Product form: the "Buy 2" card's settings and preview (colours match the shop). */
+.pair-editor { display: grid; gap: 14px; }
+.pair-editor .form-grid { align-items: start; }
+.pair-editor .editor-field { align-content: start; }
+.pair-editor .accordion-editor-heading { margin-bottom: 0; }
+.pair-hint-wrong { color: #a14636; font-weight: 600; }
+.pair-icons, .pair-preview-wrap { display: grid; gap: 7px; color: #55544c; font-size: 13px; font-weight: 500; }
+.pair-icons > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.pair-icons button { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 10px; border: 2px solid #e3e1da; border-radius: 8px; background: #fff; color: #32332b; font-size: 13px; font-weight: 600; }
+.pair-icons button.selected { border-color: #465b42; background: #f1f5ee; }
+.pair-icons button:focus-visible { outline: 2px solid #496047; outline-offset: 2px; }
+.pair-preview { position: relative; max-width: 380px; margin-top: 12px; padding: 0 14px; border: 1px solid #3f6b3a; border-radius: 8px; background: #fffdfa; color: #28211c; }
+.pair-preview-tag { position: absolute; top: -13px; left: 14px; padding: 2px 11px; border-radius: 20px; background: #3f6b3a; color: #fffdfa; font-size: 13px; font-weight: 600; }
+.pair-preview-main { display: flex; align-items: center; gap: 12px; padding: 20px 0 11px; }
+.pair-preview-photos { display: flex; flex: none; }
+.pair-preview-photos img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; background: #eee8dc; }
+.pair-preview-photos img + img { margin-left: -20px; box-shadow: 0 0 0 2px #fffdfa; }
+.pair-preview-name { display: grid; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.pair-preview-name b, .pair-preview-price b { font-size: 17px; }
+.pair-preview-name small, .pair-preview-price del { color: #756d63; font-size: 13px; font-weight: 400; }
+.pair-preview-price { display: grid; justify-items: end; }
+.pair-preview-main i { flex: none; width: 24px; height: 24px; border: 2px solid #3f6b3a; border-radius: 50%; }
+.pair-preview-line { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-top: 1px solid #ded6c9; font-size: 14px; }
+.pair-preview-line svg { flex: none; color: #3f6b3a; }
