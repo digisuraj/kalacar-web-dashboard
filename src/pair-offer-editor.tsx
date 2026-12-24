@@ -6,7 +6,7 @@ import { TRUST_ICONS, type IconName } from "./site-content-types";
 /** The "Buy 2" card on a product's page. Keep in step with src/lib/pair-offer.ts in the shop. */
 export type PairOffer = { show: boolean; price: number; title: string; note: string; tag: string; line: string; icon: IconName };
 export type PairOfferDraft = Omit<PairOffer, "price"> & { price: string };
-const DEFAULTS: PairOffer = { show: false, price: 0, title: "Buy 2", note: "One + One", tag: "Save {amount}", line: "Buy one for yourself and one for a friend", icon: "gift" };
+const DEFAULTS: PairOffer = { show: false, price: 0, title: "Buy 2", note: "One + One", tag: "Save {amount}", line: "One for you, one for your loved one", icon: "gift" };
 
 export const pairDraft = (saved?: Partial<PairOffer>): PairOfferDraft => { const offer = { ...DEFAULTS, ...saved }; return { ...offer, price: offer.price ? String(offer.price) : "" }; };
 export const pairPayload = (draft: PairOfferDraft): PairOffer => ({ ...draft, price: Number(draft.price) || 0 });

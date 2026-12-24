@@ -8,7 +8,7 @@ test("the owner sets the Buy 2 price, words and icon, and sees the card before s
   await expect(page.getByTestId("pair-preview")).toHaveCount(0);
   await page.getByRole("switch", { name: /Show the Buy 2 card/ }).click();
   const preview = page.getByTestId("pair-preview");
-  await expect(preview).toContainText("Buy one for yourself and one for a friend");
+  await expect(preview).toContainText("One for you, one for your loved one");
   await page.getByLabel("Price for two (₹)").fill("1998");
   await expect(page.getByText("Must be less than ₹1,998.")).toBeVisible();
   await page.getByLabel("Price for two (₹)").fill("1799");
