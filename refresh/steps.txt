@@ -1,0 +1,7 @@
+
+Running 2 tests using 2 workers
+
+  ✓  1 [desktop] › tests/browser/settings-tracking.spec.ts:4:1 › Settings > Ads and analytics: paste the install codes and only the IDs are kept (1.7s)
+  ✓  2 [phone] › tests/browser/settings-tracking.spec.ts:4:1 › Settings > Ads and analytics: paste the install codes and only the IDs are kept (1.8s)
+
+  2 passed (2.4s)
