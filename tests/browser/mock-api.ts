@@ -105,11 +105,11 @@ export async function mockApi(page: Page, over: Partial<ApiState> = {}) {
       const body = request.postDataJSON() as { shopLink?: string; instagram?: { show: boolean; username: string }; brand?: LogoState["brand"] };
       if (body.brand) { logoState(state).brand = body.brand; return json(route, { brand: body.brand }); }
       // The shop keeps only the IDs; this stands in for that.
-      const tracking = (body as { tracking?: { metaPixelId: string; googleTagIds: string } }).tracking;
+      const tracking = (body as { tracking?: { metaPixelId: string; googleTagIds: string; clarityId: string; clarityOn: boolean } }).tracking;
       // The shop drops links without a name or a safe address; this stands in for that.
       const footer = (body as { footer?: { text: string; showWhatsapp: boolean; links: { label: string; link: string }[] | null; business?: unknown } }).footer;
       if (footer) { state.saved.push({ footer }); return json(route, { footer: { ...footer, links: footer.links?.filter(item => item.label && /^(\/|https:\/\/)/.test(item.link)) ?? null } }); }
-      if (tracking) { state.saved.push({ tracking }); return json(route, { tracking: { metaPixelId: tracking.metaPixelId.match(/\d{8,20}/)?.[0] ?? "", googleTagIds: tracking.googleTagIds.toUpperCase().match(/\b(?:GTM|G|AW)-[A-Z0-9]{4,15}\b/g) ?? [] } }); }
+      if (tracking) { state.saved.push({ tracking }); return json(route, { tracking: { metaPixelId: tracking.metaPixelId.match(/\d{8,20}/)?.[0] ?? "", googleTagIds: tracking.googleTagIds.toUpperCase().match(/\b(?:GTM|G|AW)-[A-Z0-9]{4,15}\b/g) ?? [], clarityId: tracking.clarityId.match(/[a-z0-9]{8,15}$/)?.[0] ?? "", clarityOn: tracking.clarityOn } }); }
       if (body.instagram) {
         if (/[^\w.@]/.test(body.instagram.username)) return json(route, { error: "Enter a valid Instagram username, like kalacar.in" }, 400);
         state.instagram = { show: body.instagram.show, username: body.instagram.username.replace(/^@/, "") };

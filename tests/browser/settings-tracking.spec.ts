@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { expectFits, mockApi, watchErrors } from "./mock-api";
 
-test("Settings > Ads and analytics: paste the install codes and only the IDs are kept", async ({ page }) => {
+test("Settings > Ads and analytics: paste the install codes and only the IDs are kept", async ({ page }, info) => {
   const errors = watchErrors(page);
   const state = await mockApi(page);
   await page.goto("/settings?tab=marketing");
@@ -16,6 +16,16 @@ test("Settings > Ads and analytics: paste the install codes and only the IDs are
   await expect(card.getByLabel(/Google tags/)).toHaveValue("GTM-KZJ27PVT\nGTM-PMJWSM6Z");
   await expect(card.getByText("3 active")).toBeVisible();
   expect(state.saved).toHaveLength(1);
+  // Clarity counts as one more tag, and pausing it keeps the ID.
+  await card.getByLabel("Microsoft Clarity project ID").fill("abcd12efgh");
+  await card.getByRole("button", { name: "Save" }).click();
+  await expect(card.getByText("4 active")).toBeVisible();
+  await card.screenshot({ path: `test-results/clarity-${info.project.name}.png` });
+  await card.getByRole("switch", { name: /Record visits with Clarity/ }).click();
+  await card.getByRole("button", { name: "Save" }).click();
+  await expect(card.getByText("3 active")).toBeVisible();
+  await expect(card.getByLabel("Microsoft Clarity project ID")).toHaveValue("abcd12efgh");
+  expect(state.saved.at(-1)).toMatchObject({ tracking: { clarityId: "abcd12efgh", clarityOn: false } });
   await expectFits(page);
   expect(errors).toEqual([]);
 });
